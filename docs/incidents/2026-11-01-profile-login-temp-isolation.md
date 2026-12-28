@@ -90,3 +90,10 @@ recorded in the [V1.0 security review](../release/V1.0-SECURITY-REVIEW.md): the 
 `AtmIsolationEnabled`, which is `$false` in every copy. In every copy `isolate` only plans, so no shipped copy moves or
 isolates anything. The statement above that the product has no operation that moves or isolates anything does not
 match the code at the time of this note.
+
+## Note (2026-12-27): dedicated base
+
+The record above is not changed. The dedicated base it calls "decided" was put in place on 2026-11-03
+([V0.3-RC.md](../release/V0.3-RC.md#g-publication-blockers)). On 2026-12-27 the maintainer stopped using it as the
+standing base of every session. See the
+[ADR-0013 note](../adr/ADR-0013-isolation-quarantine-recovery-mode.md#note-2026-12-27-dedicated-base).

@@ -282,8 +282,10 @@ operator pilot stopped at a documented step; the limitation was accepted. A rele
 after 0.3.0 that depends on it. It is not part of 0.3.0. Work for 0.3.x lands on `main`; the `v0.3.0` tag goes on the
 audited head of `release/0.3.x`, not on `main` ([release/V0.3-RC.md](release/V0.3-RC.md)). Origin: the
 [2026-11-01 incident](incidents/2026-11-01-profile-login-temp-isolation.md), observed operational evidence, not a
-root cause. **Isolation is containment and recovery, not prevention:** the dedicated base (`CLAUDE_CODE_TMPDIR`)
-still comes first, and the system TEMP stays an exception.
+root cause. **Isolation is containment and recovery, not prevention:** a dedicated base (`CLAUDE_CODE_TMPDIR`) keeps
+agent temporary files out of the profile's TEMP before anything has to be contained. It is an option, not a requirement
+of the product. Since 2026-12-27 the maintainer no longer keeps it as the standing base of every session; product tests
+use a disposable base of their own ([ADR-0013](adr/ADR-0013-isolation-quarantine-recovery-mode.md#note-2026-12-27-dedicated-base)).
 
 **Objectives.** Take agent temporary data of the user's **own profile** out of the active environment while keeping
 it intact, so it can be inspected and restored, and manage the quarantine it goes to.

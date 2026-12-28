@@ -333,3 +333,17 @@ Still open (PROPOSED, recommendations only):
 
 Criteria before any implementation is accepted: [TESTING.md](../TESTING.md#future-isolation-quarantine-and-recovery-mode-03x-and-v04).
 Destructive cases run only on disposable VMs through the V2/V3 harness pattern, never on a real profile.
+
+## Note (2026-12-27): dedicated base
+
+The text above is not changed. It calls the dedicated base through `CLAUDE_CODE_TMPDIR` "decided" (section 2) and lists
+its runbook as prevention. On 2026-12-27 the maintainer decided that it is no longer the standing base of every session
+on their machine, and removed the user variable. This replaces the decision of 2026-11-15 to keep it set.
+
+* **Tests:** the product is tested on a disposable base of its own, with the variable set only in the test process,
+  never in the maintainer's user environment. The V5 pilot still sets it inside its disposable VM
+  ([ADR-0015](ADR-0015-v5-pilot-disposable-vm.md)).
+* **Consequence:** without the variable, new sessions write under the profile's default TEMP again, so this prevention
+  is not in place on that machine. The old base folder is kept, but `audit` and `preview` no longer discover it.
+* **Not changed:** the product (it still reads the variable when it is set), the design of this record, the ACL gate and
+  every release gate.
